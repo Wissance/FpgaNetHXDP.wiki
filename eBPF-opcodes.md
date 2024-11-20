@@ -1,3 +1,4 @@
+```
 Load and Store:
 LD_ABS (0x20): Load from a packet at an offset.
 LD_IND (0x28): Load from a packet at a dynamic offset.
@@ -34,3 +35,4 @@ EXIT (0x95): Exit the eBPF program.
 Special Opcodes:
 MOV (0xb7): Move a value to a register.
 XADD (0xc3): Atomic add.
+```
