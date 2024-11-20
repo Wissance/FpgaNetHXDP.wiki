@@ -32,7 +32,7 @@ Call and Return:
 CALL (0x85): Call a helper function.
 EXIT (0x95): Exit the eBPF program.
 
-Special Opcodes:
+Special Instructions:
 MOV (0xb7): Move a value to a register.
 XADD (0xc3): Atomic add.
 ```
