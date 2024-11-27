@@ -80,6 +80,6 @@ module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2)
         RBank[i * LVTW - 1 -: LVTW] <= mem[RAddr[i * ADDRW - 1 -: ADDRW]];
       end
     end
-
+  end
 endmodule
 ```
