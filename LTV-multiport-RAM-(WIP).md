@@ -31,3 +31,55 @@ ltv_multiport_ram_i
  .RAddr(RAddr),
  .RData(RData));
 ```
+
+Отрефакторил LVT от пацанов из UBC:
+```
+module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2)
+(
+  input clk,
+  input [nWPORTS - 1 : 0] WEnb,
+  input [`log2(MEMD) * nWPORTS - 1 : 0] WAddr,
+  input [`log2(MEMD) * nRPORTS-1 : 0] RAddr,
+  output [`log2(4) * nRPORTS-1 : 0] RBank
+);
+
+  localparam nPORTS = 4;
+  localparam ADDRW = `log2(MEMD);
+  localparam LVTW  = `log2(nWPORTS);
+
+  reg [LVTW * nPORTS - 1:0] WData;
+  integer i;
+  
+  (* ramstyle = "logic" *) reg [LVTW-1:0] mem [0:MEMD-1];
+  initial
+    for (i = 0; i < MEMD; i = i + 1) begin
+      mem[i] = {LVTW{1'b0}};
+    end
+
+  always @* begin
+    for (i = 0; i < nWPORTS; i = i + 1) begin
+      WData[i * LVTW +: LVTW] = i;
+    end
+  end
+  
+  /*
+  WData[0 * LVTW +: LVTW] = 0;
+  WData[1 * LVTW +: LVTW] = 1;
+  WData[2 * LVTW +: LVTW] = 2;
+  WData[3 * LVTW +: LVTW] = 3;
+  ...
+  */
+
+  always @(posedge clk) begin
+    for (i = 1; i <= nPORTS; i = i + 1)
+      if (WEnb[i - 1]) begin
+        mem[WAddr[i * ADDRW - 1 -: ADDRW]] <= WData[i * LVTW - 1 -: LVTW];
+      end
+
+      for (i = 1; i <= nPORTS; i = i + 1) begin
+        RBank[i * LVTW - 1 -: LVTW] <= mem[RAddr[i * ADDRW - 1 -: ADDRW]];
+      end
+    end
+
+endmodule
+```
