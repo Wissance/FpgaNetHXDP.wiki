@@ -47,10 +47,10 @@ module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2)
   localparam ADDRW = `log2(MEMD);
   localparam LVTW  = `log2(nWPORTS);
 
-  reg [LVTW * nPORTS - 1:0] WData;
+  reg [LVTW * nPORTS - 1 : 0] WData;
   integer i;
   
-  (* ramstyle = "logic" *) reg [LVTW-1:0] mem [0 : MEMD - 1];
+  (* ramstyle = "logic" *) reg [LVTW - 1 : 0] mem [0 : MEMD - 1];
   initial
     for (i = 0; i < MEMD; i = i + 1) begin
       mem[i] = {LVTW{1'b0}};
