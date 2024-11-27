@@ -8,11 +8,11 @@ module ltv_multiport_ram
   parameter nWPORTS = 2) // количество портов для записи
 (
  input clk,  // клок
- input [nWPORTS - 1:0] WEnb , // включатели записи (по одному для каждого порта)
- input [`log2(MEMD) * nWPORTS-1:0] WAddr,  // адреса для записи (по одному для каждого порта)
+ input [nWPORTS - 1 : 0] WEnb , // включатели записи (по одному для каждого порта)
+ input [`log2(MEMD) * nWPORTS - 1 : 0] WAddr,  // адреса для записи (по одному для каждого порта)
  input [DATAW * nWPORTS - 1:0] WData,  // данные для записи (по одному элементу на адрес / порт)
- input [`log2(MEMD) * nRPORTS - 1:0] RAddr,  // адреса для чтения (по одному для каждого порта)
- output reg [DATAW * nRPORTS - 1:0] RData); // данные для чтения (по одному элементу на адрес / порт)
+ input [`log2(MEMD) * nRPORTS - 1 : 0] RAddr,  // адреса для чтения (по одному для каждого порта)
+ output reg [DATAW * nRPORTS - 1 : 0] RData); // данные для чтения (по одному элементу на адрес / порт)
  endmodule
 ```
 
@@ -39,8 +39,8 @@ module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2)
   input clk,
   input [nWPORTS - 1 : 0] WEnb,
   input [`log2(MEMD) * nWPORTS - 1 : 0] WAddr,
-  input [`log2(MEMD) * nRPORTS-1 : 0] RAddr,
-  output [`log2(4) * nRPORTS-1 : 0] RBank
+  input [`log2(MEMD) * nRPORTS - 1 : 0] RAddr,
+  output [`log2(4) * nRPORTS - 1 : 0] RBank
 );
 
   localparam nPORTS = 4;
@@ -50,7 +50,7 @@ module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2)
   reg [LVTW * nPORTS - 1:0] WData;
   integer i;
   
-  (* ramstyle = "logic" *) reg [LVTW-1:0] mem [0:MEMD-1];
+  (* ramstyle = "logic" *) reg [LVTW-1:0] mem [0 : MEMD - 1];
   initial
     for (i = 0; i < MEMD; i = i + 1) begin
       mem[i] = {LVTW{1'b0}};
