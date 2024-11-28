@@ -56,9 +56,9 @@ module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2, 
         mem[i] = {LVTW{1'b0}};
       end
     end
-	
-	else if (IFILE != "") begin
-	  $readmemh({IFILE,".hex"}, mem);
+
+    else if (IFILE != "") begin
+      $readmemh({IFILE,".hex"}, mem);
     end
   end
   
