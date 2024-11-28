@@ -34,28 +34,34 @@ ltv_multiport_ram_i
 
 Отрефакторил LVT от пацанов из UBC:
 ```
-module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2)
+module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2, parameter IFILE = "")
 (
   input clk,
   input [nWPORTS - 1 : 0] WEnb,
   input [`log2(MEMD) * nWPORTS - 1 : 0] WAddr,
-  input [`log2(MEMD) * nRPORTS - 1 : 0] RAddr,
-  output [`log2(4) * nRPORTS - 1 : 0] RBank
+  input [`log2(MEMD) * nRPORTS-1 : 0] RAddr,
+  output [`log2(4) * nRPORTS-1 : 0] RBank
 );
 
-  localparam nPORTS = 4;
   localparam ADDRW = `log2(MEMD);
   localparam LVTW  = `log2(nWPORTS);
 
-  reg [LVTW * nPORTS - 1 : 0] WData;
+  reg [LVTW * nWPORTS - 1:0] WData;
   integer i;
   
   (* ramstyle = "logic" *) reg [LVTW - 1 : 0] mem [0 : MEMD - 1];
-  initial
-    for (i = 0; i < MEMD; i = i + 1) begin
-      mem[i] = {LVTW{1'b0}};
+  initial begin
+    if (IZERO) begin
+      for (i = 0; i < MEMD; i = i + 1) begin
+        mem[i] = {LVTW{1'b0}};
+      end
     end
-
+	
+	else if (IFILE != "") begin
+	  $readmemh({IFILE,".hex"}, mem);
+    end
+  end
+  
   always @* begin
     for (i = 0; i < nWPORTS; i = i + 1) begin
       WData[i * LVTW +: LVTW] = i;
@@ -71,12 +77,12 @@ module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2)
   */
 
   always @(posedge clk) begin
-    for (i = 1; i <= nPORTS; i = i + 1)
+    for (i = 1; i <= nWPORTS; i = i + 1)
       if (WEnb[i - 1]) begin
         mem[WAddr[i * ADDRW - 1 -: ADDRW]] <= WData[i * LVTW - 1 -: LVTW];
       end
 
-      for (i = 1; i <= nPORTS; i = i + 1) begin
+      for (i = 1; i <= nRPORTS; i = i + 1) begin
         RBank[i * LVTW - 1 -: LVTW] <= mem[RAddr[i * ADDRW - 1 -: ADDRW]];
       end
     end
