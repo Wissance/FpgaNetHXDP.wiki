@@ -34,7 +34,15 @@ ltv_multiport_ram_i
 
 Отрефакторил LVT от пацанов из UBC:
 ```
-module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2, parameter IFILE = "")
+module lvt
+#(
+  parameter MEMD = 16,
+  parameter nRPORTS = 2,
+  parameter nWPORTS = 2,
+  parameter RDW = 0,
+  parameter IZERO = 1,
+  parameter IFILE = ""
+)
 (
   input clk,
   input [nWPORTS - 1 : 0] WEnb,
@@ -79,11 +87,22 @@ module lvt #(parameter MEMD = 16, parameter nRPORTS = 2, parameter nWPORTS = 2, 
   always @(posedge clk) begin
     for (i = 1; i <= nWPORTS; i = i + 1)
       if (WEnb[i - 1]) begin
-        mem[WAddr[i * ADDRW - 1 -: ADDRW]] <= WData[i * LVTW - 1 -: LVTW];
+        if (RDW) begin
+          mem[WAddr[i * ADDRW - 1 -: ADDRW]] = WData[i * LVTW - 1 -: LVTW];
+        end
+
+        else begin
+          mem[WAddr[i * ADDRW - 1 -: ADDRW]] <= WData[i * LVTW - 1 -: LVTW];
+        end
       end
 
       for (i = 1; i <= nRPORTS; i = i + 1) begin
-        RBank[i * LVTW - 1 -: LVTW] <= mem[RAddr[i * ADDRW - 1 -: ADDRW]];
+        if (RDW) begin
+          RBank[i * LVTW - 1 -: LVTW] = mem[RAddr[i * ADDRW - 1 -: ADDRW]];
+        end
+        else begin
+          RBank[i * LVTW - 1 -: LVTW] <= mem[RAddr[i * ADDRW - 1 -: ADDRW]];
+        end
       end
     end
   end
