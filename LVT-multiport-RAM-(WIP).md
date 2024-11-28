@@ -1,7 +1,7 @@
-Представим что нам нужна хранилка с N портами чтения и N портами записи. Создаем модуль ltv_multiport_ram:
+Представим что нам нужна хранилка с N портами чтения и N портами записи. Создаем модуль lvt_multiport_ram:
 
 ```
-module ltv_multiport_ram
+module lvt_multiport_ram
 #(parameter MEMD = 16, // глубина памяти (количество элементов)
   parameter DATAW = 32, // ширина элемента
   parameter nRPORTS = 2, // количество портов для чтения
@@ -18,12 +18,12 @@ module ltv_multiport_ram
 
 Создаем экземпляр:
 ```
-ltv_multiport_ram
+lvt_multiport_ram
 #(.MEMD (MEMD),
   .DATAW  (DATAW),
   .nRPORTS(nRPORTS),
   .nWPORTS(nWPORTS))
-ltv_multiport_ram_i
+lvt_multiport_ram_i
 (.clk(clk),
  .WEnb(WEnb),
  .WAddr(WAddr),
