@@ -48,7 +48,7 @@ module lvt
   input [nWPORTS - 1 : 0] WEnb,
   input [`log2(MEMD) * nWPORTS - 1 : 0] WAddr,
   input [`log2(MEMD) * nRPORTS-1 : 0] RAddr,
-  output [`log2(4) * nRPORTS-1 : 0] RBank
+  output [`log2(nWPORTS) * nRPORTS-1 : 0] RBank
 );
 
   localparam ADDRW = `log2(MEMD);
