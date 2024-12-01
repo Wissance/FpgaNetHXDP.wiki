@@ -85,7 +85,7 @@ module lvt
   */
 
   always @(posedge clk) begin
-    for (i = 0; i < nWPORTS; i = i + 1)
+    for (i = 0; i < nWPORTS; i = i + 1) begin
       if (WEnb[i]) begin
         if (RDW) begin
           mem[WAddr[i * ADDRW +: ADDRW]] = WData[i * LVTW +: LVTW];
@@ -94,7 +94,7 @@ module lvt
           mem[WAddr[i * ADDRW +: ADDRW]] <= WData[i * LVTW +: LVTW];
         end
       end
-
+    end
     for (i = 0; i < nRPORTS; i = i + 1) begin
       if (RDW) begin
         RBank[i * LVTW +: LVTW] = mem[RAddr[i * ADDRW +: ADDRW]];
