@@ -47,14 +47,14 @@ module lvt
   input clk,
   input [nWPORTS - 1 : 0] WEnb,
   input [`log2(MEMD) * nWPORTS - 1 : 0] WAddr,
-  input [`log2(MEMD) * nRPORTS-1 : 0] RAddr,
-  output [`log2(nWPORTS) * nRPORTS-1 : 0] RBank
+  input [`log2(MEMD) * nRPORTS - 1 : 0] RAddr,
+  output [`log2(nWPORTS) * nRPORTS - 1 : 0] RBank
 );
 
   localparam ADDRW = `log2(MEMD);
   localparam LVTW  = `log2(nWPORTS);
 
-  reg [LVTW * nWPORTS - 1:0] WData;
+  reg [LVTW * nWPORTS - 1 : 0] WData;
   integer i;
   
   (* ramstyle = "logic" *) reg [LVTW - 1 : 0] mem [0 : MEMD - 1];
@@ -85,26 +85,25 @@ module lvt
   */
 
   always @(posedge clk) begin
-    for (i = 1; i <= nWPORTS; i = i + 1)
-      if (WEnb[i - 1]) begin
+    for (i = 0; i < nWPORTS; i = i + 1)
+      if (WEnb[i]) begin
         if (RDW) begin
-          mem[WAddr[i * ADDRW - 1 -: ADDRW]] = WData[i * LVTW - 1 -: LVTW];
+          mem[WAddr[i * ADDRW +: ADDRW]] = WData[i * LVTW +: LVTW];
         end
-
         else begin
-          mem[WAddr[i * ADDRW - 1 -: ADDRW]] <= WData[i * LVTW - 1 -: LVTW];
+          mem[WAddr[i * ADDRW +: ADDRW]] <= WData[i * LVTW +: LVTW];
         end
       end
 
-      for (i = 1; i <= nRPORTS; i = i + 1) begin
-        if (RDW) begin
-          RBank[i * LVTW - 1 -: LVTW] = mem[RAddr[i * ADDRW - 1 -: ADDRW]];
-        end
-        else begin
-          RBank[i * LVTW - 1 -: LVTW] <= mem[RAddr[i * ADDRW - 1 -: ADDRW]];
-        end
+    for (i = 0; i < nRPORTS; i = i + 1) begin
+      if (RDW) begin
+        RBank[i * LVTW +: LVTW] = mem[RAddr[i * ADDRW +: ADDRW]];
+      end
+      else begin
+        RBank[i * LVTW +: LVTW] <= mem[RAddr[i * ADDRW +: ADDRW]];
       end
     end
   end
+
 endmodule
 ```
