@@ -1,0 +1,1 @@
+https://adaptivesupport.amd.com/s/question/0D52E00006iHt3nSAC/ambiguous-verilog-2001-vs-verilog-2005-systemverilog-readmemh-behavior-and-vivado-hls-output?language=en_US
