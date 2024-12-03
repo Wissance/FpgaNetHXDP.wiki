@@ -1,6 +1,6 @@
 при компиляции проекта на этапе синтеза выскакивают ошибки:
 
-Synth 8-439 | Error | module 'control_sub_pcie3_7x_1_0' not found
+Synth 8-439 | Error | module 'control_sub_pcie3_7x_1_0' not found 
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
 Synth 8-439 | Error | module 'control_sub_nf_riffa_dma_1_0' not found
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
