@@ -3,22 +3,31 @@
 Synth 8-439 | Error | module 'control_sub_pcie3_7x_1_0' not found 
 
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
+
 Synth 8-439 | Error | module 'control_sub_nf_riffa_dma_1_0' not found
+
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
+
 Synth 8-439 | Error | module 'control_sub_m01_data_fifo_0' not found
+
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
-control_sub_xbar_3_synth_1 |   |  
+
 Synth 8-439 | Error | module 'control_sub_xbar_3' not found
+
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
-control_sub_microblaze_0_axi_intc_0_synth_1 |   |  
+
 Synth 8-439 | Error | module 'control_sub_microblaze_0_axi_intc_0' not found
+
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
-control_sub_axi_uartlite_0_0_synth_1 |   |  
+
 Synth 8-439 | Error | module 'control_sub_axi_uartlite_0_0' not found
+
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
-control_sub_m04_data_fifo_0_synth_1 |   |  
+
 Synth 8-439 | Error | module 'control_sub_m04_data_fifo_0' not found
+
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
+
 control_sub_m00_data_fifo_0_synth_1 |   |  
 Synth 8-439 | Error | module 'control_sub_m00_data_fifo_0' not found
 Common 17-69 | Error | Command failed: Synthesis failed - please see the console or   run log file for details
