@@ -1,5 +1,13 @@
 ### Проект FpgaNetHXDP
 
+#### 1. Ресурсы
+* [Глоссарий с терминами и сокращениями](https://github.com/Wissance/FpgaNetHXDP/wiki/%D0%93%D0%BB%D0%BE%D1%81%D1%81%D0%B0%D1%80%D0%B8%D0%B9)
+
+#### 2. Концепция
+
+
+--------- Реконструкция ----------
+
 * [BPF instruction set](https://github.com/Wissance/FpgaNetHXDP/wiki/BPF-instruction-set)
 * [BPF opcodes](https://github.com/Wissance/FpgaNetHXDP/wiki/BPF-opcodes)
 * [eBPF instruction set](https://github.com/Wissance/FpgaNetHXDP/wiki/eBPF-instruction-set)
