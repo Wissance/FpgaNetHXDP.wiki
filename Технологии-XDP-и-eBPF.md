@@ -1,8 +1,12 @@
 ### 1. BPF и eBPF
 
+#### 1.1 Общая информация по технологии BPF и eBPF
+
 `BPF` и `eBPF` - технологии, позволяющие обеспечить высокопроизводительную обработку пакетов в обход ограничений ядра `Linux`.
 
 `eBPF` (`Extended Berkley Packet Filtering`) - функция модуля ядра, позволяющая запускать песочницы в режиме ядра.
+
+#### 1.2 Ресурсы
 
 * [BPF набор инструкций](https://github.com/Wissance/FpgaNetHXDP/wiki/BPF-instruction-set)
 * [BPF коды операций](https://github.com/Wissance/FpgaNetHXDP/wiki/BPF-opcodes)
